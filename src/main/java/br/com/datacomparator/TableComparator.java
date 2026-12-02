@@ -36,7 +36,7 @@ final class TableComparator {
         private static final List<String> FIELDS = List.of(
                 "tabela", "inicio", "termino", "duracao_segundos", "status", "lidas_origem",
                 "lidas_destino", "comparadas", "inserts_gerados", "updates_gerados",
-                "sem_alteracao", "somente_no_destino", "erro");
+                "iguais_sem_alteracao", "somente_no_destino", "erro");
         private final String table;
         private String start = "";
         private String end = "";

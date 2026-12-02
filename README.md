@@ -22,6 +22,8 @@ java -jar target/data-comparator-0.1.0.jar --config config/conexoes.json
 
 O Maven empacota as dependências no JAR. O Java pede as credenciais com digitação oculta.
 
+Para usar o laboratório compartilhado, passe o caminho absoluto do `conexoes-comparator.json` dele no argumento `--config`. O arquivo já usa o esquema `IDALAB`, com `IDASOURCE` na origem e `IDATARGET` no destino, e aponta para a planilha com as 15 tabelas de compras. A conexão usa senha em modo Thin. Veja o [guia de execução](../README.md#laboratório-oracle-compartilhado).
+
 ## Dependências e conexão
 
 | Dependência | Uso |
@@ -73,7 +75,7 @@ As condições são combinadas com `AND` depois da chave. Elas valem na aplicaç
 |---|---|
 | `INSERT` | A chave só existia na origem e gerou um `INSERT`. |
 | `UPDATE` | A chave existia nos dois lados e gerou um `UPDATE`. A coluna `colunas_alteradas` lista os campos incluídos no `SET`. |
-| `SEM_ALTERACAO` | A chave existia nos dois lados e os valores comparados eram iguais. |
+| `SEM_ALTERACAO` | A chave existia nos dois lados e os valores comparados eram iguais. O sumário conta esses registros em `iguais_sem_alteracao`. |
 | `SOMENTE_NO_DESTINO` | A chave só existia no destino. |
 
 O log e o sumário registram a geração dos arquivos. A contagem de `updates_gerados` inclui os comandos com condições adicionais, mesmo que depois algum deles afete zero linhas. No sumário TXT, cada tabela tem um grupo com um campo por linha.
