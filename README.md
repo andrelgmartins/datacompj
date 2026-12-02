@@ -14,7 +14,7 @@ cp -i config/tabelas.exemplo.xlsx config/tabelas.xlsx
 
 Preencha `source` e `target` no JSON. Para cada conexão, informe `user`, `schema` e os campos `host`, `port` e `service_name`. Use `dsn` no lugar dos três últimos campos para informar um alias TNS, uma string Easy Connect ou um descritor. Os caminhos em `workbook` e `output_directory` são relativos à pasta do JSON.
 
-Na aba `Tabelas` da planilha, use uma linha por tabela. Preencha `habilitada` com `SIM` ou `NÃO` e separe as colunas de uma chave composta por vírgulas, como `ID_CLIENTE, SEQUENCIA`. Em seguida, execute no Bash do WSL:
+Na aba `Tabelas` da planilha, use uma linha por tabela. Preencha `habilitada` com `SIM` ou `NÃO` e separe as colunas de uma chave composta por vírgulas, como `ID_CLIENTE, SEQUENCIA`. Para `NÃO` ou `NAO`, informe o nome da tabela para o sumário. A chave e os critérios dessa linha podem ficar em branco. Em seguida, execute no Bash do WSL:
 
 ```bash
 java -jar target/data-comparator-0.1.0.jar --config config/conexoes.json

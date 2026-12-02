@@ -120,14 +120,20 @@ record Config(Endpoint source, Endpoint target, List<Table> tables, Path output,
                     if (!Set.of("SIM", "NÃO", "NAO").contains(enabled)) {
                         throw new IllegalArgumentException("habilitada deve ser SIM ou NÃO.");
                     }
-                    var keys = Arrays.stream(cellText(row.getCell(headers.get("colunas_chave")))
-                                    .split(",", -1))
-                            .map(Config::identifier).toList();
-                    if (new HashSet<>(keys).size() != keys.size()) {
-                        throw new IllegalArgumentException("Há colunas repetidas na chave.");
-                    }
                     if (!names.add(name)) {
                         throw new IllegalArgumentException("Tabela repetida: " + name);
+                    }
+                    if (!enabled.equals("SIM")) {
+                        result.add(new Table(name, List.of(), false, List.of(), List.of()));
+                        continue;
+                    }
+                    String keyText = cellText(row.getCell(headers.get("colunas_chave")));
+                    if (keyText.isBlank()) {
+                        throw new IllegalArgumentException("colunas_chave deve ser preenchida quando habilitada é SIM.");
+                    }
+                    var keys = Arrays.stream(keyText.split(",", -1)).map(Config::identifier).toList();
+                    if (new HashSet<>(keys).size() != keys.size()) {
+                        throw new IllegalArgumentException("Há colunas repetidas na chave.");
                     }
                     var filters = new ArrayList<Filter>();
                     for (int j = 0; j < FILTER_SUFFIXES.size(); j++) {
@@ -149,7 +155,7 @@ record Config(Endpoint source, Endpoint target, List<Table> tables, Path output,
                     if (new HashSet<>(guards).size() != guards.size()) {
                         throw new IllegalArgumentException("Há nomes repetidos em " + GUARD_COLUMN + ".");
                     }
-                    result.add(new Table(name, keys, enabled.equals("SIM"), List.copyOf(filters), guards));
+                    result.add(new Table(name, keys, true, List.copyOf(filters), guards));
                 } catch (IllegalArgumentException error) {
                     throw new IllegalArgumentException("Planilha, linha " + (i + 1) + ": "
                             + error.getMessage(), error);
